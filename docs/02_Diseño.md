@@ -1,8 +1,8 @@
-## 2. Diseño funcional y modelo de datos
+# 2. Diseño funcional y modelo de datos
 
 Diseño inicial que permite comprender el funcionamiento de la solución para el Club de Pádel con cafetería: roles de usuario, módulos principales, casos de uso, modelo entidad-relación y modelo relacional.
 
-### 2.1. Usuarios del sistema
+## 2.1. Usuarios del sistema
 
 | Rol | Descripción |
 |---|---|
@@ -11,9 +11,9 @@ Diseño inicial que permite comprender el funcionamiento de la solución para el
 | **Profesor** | Gestiona sus clases y consulta los alumnos inscritos. |
 | **Cliente** | Reserva pistas, se inscribe a clases, torneos y eventos, y consulta su carnet. |
 
-### 2.2. Módulos y componentes principales
+## 2.2. Módulos y componentes principales
 
-#### 2.2.1. Módulos funcionales
+### 2.2.1. Módulos funcionales
 
 | Módulo | Descripción | Roles que lo usan | Tablas principales |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Diseño inicial que permite comprender el funcionamiento de la solución para el
 | **Cafetería y ventas** | Catálogo de productos, stock y registro de ventas. | Empleado, Administrador | `PRODUCTO`, `VENTA`, `LINEA_VENTA` |
 | **Mantenimiento** | Registro de tareas de mantenimiento de las pistas. | Administrador | `MANTENIMIENTO` |
 
-#### 2.2.2. Arquitectura general
+### 2.2.2. Arquitectura general
 
 <!-- MODIFICAR: cambia las tecnologías por las que uséis realmente -->
 
@@ -41,9 +41,9 @@ flowchart LR
     U --> W --> A --> D
 ```
 
-### 2.3. Casos de uso
+## 2.3. Casos de uso
 
-#### 2.3.1. Diagrama de casos de uso
+### 2.3.1. Diagrama de casos de uso
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ flowchart LR
     ESP -. "«extend»" .-> DISP
 ```
 
-#### 2.3.2. Descripción de los casos de uso
+### 2.3.2. Descripción de los casos de uso
 
 | Actor | Caso de uso | Descripción |
 |---|---|---|
@@ -144,7 +144,7 @@ flowchart LR
 | Administrador | Gestionar eventos | Organiza eventos y controla el aforo. |
 | Administrador | Gestionar mantenimiento | Registra y planifica tareas de mantenimiento de pistas. |
 
-### 2.4. Modelo entidad-relación
+## 2.4. Modelo entidad-relación
 
 ```mermaid
 erDiagram
@@ -323,7 +323,7 @@ erDiagram
     }
 ```
 
-#### 2.4.1. Cardinalidades
+### 2.4.1. Cardinalidades
 
 Se leen en ambos sentidos. Por ejemplo, `1 : 0..N` significa que un cliente tiene de 0 a N reservas y que cada reserva pertenece a exactamente 1 cliente.
 
@@ -352,7 +352,7 @@ Se leen en ambos sentidos. Por ejemplo, `1 : 0..N` significa que un cliente tien
 | VENTA | contiene | LINEA_VENTA | 1 : 1..N |
 | PRODUCTO | se vende en | LINEA_VENTA | 1 : 0..N |
 
-#### 2.4.2. Relaciones N:M
+### 2.4.2. Relaciones N:M
 
 Se resuelven con tablas intermedias, que convierten cada relación N:M en dos relaciones 1:N:
 
@@ -363,11 +363,11 @@ Se resuelven con tablas intermedias, que convierten cada relación N:M en dos re
 | CLIENTE ↔ EVENTO | `ASISTENCIA_EVENTO` |
 | VENTA ↔ PRODUCTO | `LINEA_VENTA` |
 
-### 2.5. Modelo relacional
+## 2.5. Modelo relacional
 
 **Leyenda:** las claves primarias (PK) van en **negrita** y las claves foráneas (FK) en *cursiva*. En las claves compuestas, todos los campos que forman la PK van en negrita.
 
-#### 2.5.1. Tablas
+### 2.5.1. Tablas
 
 **ROL**(**id_rol**, nombre, descripcion)
 
@@ -409,7 +409,7 @@ Se resuelven con tablas intermedias, que convierten cada relación N:M en dos re
 
 **LINEA_VENTA**(***id_venta***, ***id_producto***, cantidad)
 
-#### 2.5.2. Claves foráneas
+### 2.5.2. Claves foráneas
 
 | Tabla | Campo FK | Referencia | Obligatoria |
 |---|---|---|---|
@@ -436,7 +436,7 @@ Se resuelven con tablas intermedias, que convierten cada relación N:M en dos re
 | LINEA_VENTA | id_venta | VENTA(id_venta) | Sí (parte de la PK) |
 | LINEA_VENTA | id_producto | PRODUCTO(id_producto) | Sí (parte de la PK) |
 
-#### 2.5.3. Restricciones adicionales
+### 2.5.3. Restricciones adicionales
 
 - **UNIQUE** en `USUARIO.nombre_usuario`, `USUARIO.email` y `ROL.nombre`.
 - **UNIQUE** en `id_usuario` de ADMINISTRADOR, EMPLEADO, PROFESOR y CLIENTE, para que cada usuario tenga como máximo un perfil (relación 1:0..1).
@@ -447,7 +447,7 @@ Se resuelven con tablas intermedias, que convierten cada relación N:M en dos re
 - **CHECK** `plazas_max > 0` en CLASE, `stock >= 0` en PRODUCTO y `cantidad > 0` en LINEA_VENTA.
 - **NOT NULL** en todas las claves foráneas marcadas como obligatorias.
 
-### 2.6. Decisiones de diseño
+## 2.6. Decisiones de diseño
 
 - **Socio = cliente con carnet.** En vez de crear una entidad SOCIO aparte, el carnet es una entidad 1:0..1 con CLIENTE. Un cliente sin carnet es un cliente ocasional.
 - **Cancelaciones de última hora.** Cuando una reserva pasa a estado "cancelada", se consulta `LISTA_ESPERA` para avisar a los clientes cuya franja coincida.
