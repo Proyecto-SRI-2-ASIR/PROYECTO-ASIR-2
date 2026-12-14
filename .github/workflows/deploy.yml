@@ -21,7 +21,7 @@ jobs:
           python-version: '3.x'
 
       - name: Instalar MkDocs
-        run: pip install mkdocs
+        run: pip install mkdocs pymdown-extensions
 
       - name: Publicar web
         run: mkdocs gh-deploy --force
