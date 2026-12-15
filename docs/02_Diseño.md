@@ -1,6 +1,6 @@
 # 2. Diseño funcional y modelo de datos
 
-Diseño inicial que permite comprender el funcionamiento de la solución para el Club de Pádel con cafetería: roles de usuario, módulos principales, casos de uso, modelo entidad-relación y modelo relacional..
+Diseño inicial que permite comprender el funcionamiento de la solución para el Club de Pádel con cafetería: roles de usuario, módulos principales, casos de uso, modelo entidad-relación y modelo relacional.
 
 ## 2.1. Usuarios del sistema
 
