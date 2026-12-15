@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Selección de tecnologías y arquitectura - Proyecto Intermodular ASIR</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_Dise%C3%B1o/" class="nav-link">Diseño</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Selección de tecnologías y arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_OrganizacionYDesarrollo/" class="nav-link">Organización y desarrollo</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../02_Dise%C3%B1o/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../04_OrganizacionYDesarrollo/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#3-seleccion-de-tecnologias-y-diseno-de-la-arquitectura" class="nav-link">3. Selección de tecnologías y diseño de la arquitectura</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#31-lenguajes-de-programacion-y-frameworks" class="nav-link">3.1. Lenguajes de programación y frameworks</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#32-sistema-gestor-de-bases-de-datos" class="nav-link">3.2. Sistema gestor de bases de datos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#33-servidor-web-y-otros-servicios-necesarios" class="nav-link">3.3. Servidor web y otros servicios necesarios</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#34-sistemas-operativos-y-entornos-de-desarrollo" class="nav-link">3.4. Sistemas operativos y entornos de desarrollo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#35-herramientas-adicionales-necesarias" class="nav-link">3.5. Herramientas adicionales necesarias</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#36-diseno-de-la-arquitectura" class="nav-link">3.6. Diseño de la arquitectura</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#37-justificacion-de-las-decisiones-tecnologicas-y-viabilidad" class="nav-link">3.7. Justificación de las decisiones tecnológicas y viabilidad</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="3-seleccion-de-tecnologias-y-diseno-de-la-arquitectura">3. Selección de tecnologías y diseño de la arquitectura</h1>
+<p>Para el desarrollo del proyecto se ha decidido utilizar un conjunto de tecnologías que permitan crear una aplicación web para la gestión de un club de pádel con cafetería. El objetivo es desarrollar un sistema que facilite la administración de los clientes, las reservas de pistas, las clases, los torneos, los eventos y las ventas de productos.</p>
+<p>A la hora de seleccionar las tecnologías se han tenido en cuenta diferentes factores, como los conocimientos adquiridos durante el ciclo de Administración de Sistemas Informáticos en Red (ASIR), los recursos disponibles y el tiempo del que dispone el equipo para realizar el proyecto.</p>
+<p>Se ha optado por utilizar tecnologías gratuitas, conocidas y que permitan desarrollar una aplicación web funcional sin necesidad de disponer de una infraestructura demasiado compleja.</p>
+<h2 id="31-lenguajes-de-programacion-y-frameworks">3.1. Lenguajes de programación y frameworks</h2>
+<p>Para desarrollar la aplicación web se utilizarán los siguientes lenguajes y herramientas:</p>
+<p><strong>HTML5:</strong></p>
+<p>Se utilizará para crear la estructura de las diferentes páginas de la aplicación, organizando los contenidos, formularios, menús y apartados que utilizarán los clientes y administradores.</p>
+<p><strong>CSS3:</strong></p>
+<p>Permitirá definir el diseño visual de la aplicación, incluyendo colores, tamaños, distribución de los elementos y estilos de las diferentes páginas.</p>
+<p><strong>JavaScript:</strong></p>
+<p>Se utilizará para añadir funcionalidades interactivas a la aplicación, como validaciones de formularios, avisos y determinadas acciones que mejoren la experiencia del usuario.</p>
+<p><strong>PHP:</strong></p>
+<p>Será el lenguaje principal utilizado en la parte del servidor (backend). Se encargará de procesar las solicitudes de los usuarios, gestionar las reservas, controlar las inscripciones en torneos y clases, administrar las ventas y comunicarse con la base de datos.</p>
+<p>También permitirá gestionar el inicio de sesión y comprobar los permisos de cada usuario según el rol que tenga asignado.</p>
+<p><strong>Bootstrap:</strong></p>
+<p>Se utilizará como framework CSS para facilitar el diseño de la interfaz. Permitirá crear páginas adaptables a diferentes dispositivos, como ordenadores, tablets y teléfonos móviles, sin tener que desarrollar todos los estilos desde cero.</p>
+<p>La combinación de estas tecnologías permitirá separar la parte visual de la aplicación de la lógica encargada de gestionar los datos y las operaciones del sistema.</p>
+<h2 id="32-sistema-gestor-de-bases-de-datos">3.2. Sistema gestor de bases de datos</h2>
+<p>Para almacenar y gestionar toda la información del club se utilizará <strong>MariaDB</strong>, un sistema gestor de bases de datos relacional de código abierto.</p>
+<p>Se ha elegido esta tecnología porque permite organizar la información mediante tablas relacionadas entre sí, utilizando claves primarias (PK) y claves foráneas (FK). Esto resulta especialmente adecuado para nuestro proyecto, ya que necesita gestionar diferentes tipos de información que están relacionados.</p>
+<p>Actualmente, el diseño de la base de datos está formado por <strong>20 tablas</strong>, que permiten organizar las diferentes áreas del club.</p>
+<p>Entre ellas destacan las tablas relacionadas con la gestión de usuarios y permisos:</p>
+<ul>
+<li><strong>ROL:</strong> almacena los diferentes roles disponibles en la aplicación, como administrador, empleado, profesor y cliente.</li>
+<li><strong>USUARIO:</strong> contiene los datos de acceso de los usuarios, como el nombre de usuario, correo electrónico y contraseña.</li>
+<li><strong>ADMINISTRADOR:</strong> almacena la información específica de los administradores.</li>
+<li><strong>EMPLEADO:</strong> contiene los datos específicos de los empleados.</li>
+<li><strong>PROFESOR:</strong> almacena la información de los profesores.</li>
+<li><strong>CLIENTE:</strong> contiene los datos personales de los clientes.</li>
+</ul>
+<p>Además, la base de datos incluye otras tablas necesarias para gestionar el funcionamiento del club:</p>
+<ul>
+<li><strong>PISTA:</strong> registra las pistas disponibles y sus características.</li>
+<li><strong>RESERVA:</strong> gestiona las reservas de las pistas.</li>
+<li><strong>CLASE:</strong> almacena la información de las clases impartidas.</li>
+<li><strong>INSCRIPCION_CLASE:</strong> gestiona las inscripciones de los clientes en las clases.</li>
+<li><strong>TORNEO:</strong> registra los torneos organizados por el club.</li>
+<li><strong>INSCRIPCION_TORNEO:</strong> gestiona las inscripciones en los torneos.</li>
+<li><strong>EVENTO:</strong> almacena los eventos organizados.</li>
+<li><strong>ASISTENCIA_EVENTO:</strong> registra la asistencia de los clientes a los eventos.</li>
+<li><strong>MANTENIMIENTO:</strong> registra las tareas de mantenimiento de las pistas.</li>
+<li><strong>LISTA_ESPERA:</strong> controla los clientes que esperan disponibilidad.</li>
+<li><strong>CARNET:</strong> almacena la información de los carnés de los clientes.</li>
+<li><strong>VENTA:</strong> registra las ventas realizadas.</li>
+<li><strong>PRODUCTO:</strong> almacena los productos disponibles y su stock.</li>
+<li><strong>LINEA_VENTA:</strong> relaciona las ventas con los productos correspondientes.</li>
+</ul>
+<p>La estructura permite mantener organizada la información y establecer relaciones entre los diferentes elementos del sistema. Por ejemplo, relacionar los clientes con sus reservas, las ventas con los productos o los profesores con las clases que imparten.</p>
+<p>También se ha incorporado un sistema de usuarios y roles que permitirá controlar el acceso a las diferentes funcionalidades de la aplicación, dependiendo del tipo de usuario que inicie sesión.</p>
+<p>Se ha elegido MariaDB porque es gratuito, permite trabajar con bases de datos relacionales y ofrece un buen rendimiento para aplicaciones de este tamaño. Además, es compatible con PHP y dispone de herramientas que facilitan su administración, como phpMyAdmin.</p>
+<h2 id="33-servidor-web-y-otros-servicios-necesarios">3.3. Servidor web y otros servicios necesarios</h2>
+<p>Para alojar y ejecutar la aplicación web se utilizará <strong>Apache HTTP Server</strong>.</p>
+<p>Apache será el encargado de recibir las peticiones realizadas por los usuarios desde sus navegadores y servir las páginas de la aplicación. Al trabajar conjuntamente con PHP, permitirá ejecutar la lógica del servidor y devolver los resultados correspondientes.</p>
+<p>Los principales componentes y servicios necesarios serán:</p>
+<p><strong>Apache:</strong></p>
+<p>Servidor web encargado de recibir y gestionar las peticiones HTTP y HTTPS de los usuarios.</p>
+<p><strong>PHP:</strong></p>
+<p>Se ejecutará en el servidor para procesar las operaciones de la aplicación, gestionar las funcionalidades y comunicarse con la base de datos.</p>
+<p><strong>MariaDB:</strong></p>
+<p>Servicio encargado de almacenar y gestionar toda la información del club.</p>
+<p><strong>phpMyAdmin:</strong></p>
+<p>Herramienta web que permitirá administrar la base de datos mediante una interfaz gráfica, facilitando la creación de tablas, consultas y modificaciones.</p>
+<p><strong>SSH:</strong></p>
+<p>Se utilizará para administrar remotamente el servidor Linux de forma segura, permitiendo realizar tareas de configuración y mantenimiento.</p>
+<p><strong>HTTPS:</strong></p>
+<p>Se utilizará para proteger las comunicaciones entre los usuarios y el servidor mediante un certificado SSL/TLS, evitando que la información transmitida viaje sin cifrar.</p>
+<p>La instalación de estos servicios se realizará en un servidor Linux, que podrá estar alojado en una máquina virtual durante el desarrollo y las pruebas del proyecto.</p>
+<h2 id="34-sistemas-operativos-y-entornos-de-desarrollo">3.4. Sistemas operativos y entornos de desarrollo</h2>
+<p>Para el servidor de la aplicación se utilizará <strong>Debian GNU/Linux</strong>.</p>
+<p>Se ha elegido Debian porque es un sistema operativo gratuito, estable y muy utilizado en entornos de servidores. Además, permite instalar y configurar fácilmente Apache, PHP y MariaDB.</p>
+<p>Su utilización también permitirá poner en práctica los conocimientos adquiridos durante el ciclo, especialmente en administración de sistemas Linux, gestión de servicios, configuración de redes y administración de servidores.</p>
+<p>Para el desarrollo de la aplicación se utilizará <strong>Visual Studio Code</strong> como entorno de desarrollo.</p>
+<p>Este editor permite trabajar con los diferentes lenguajes utilizados en el proyecto, como PHP, HTML, CSS y JavaScript. También dispone de extensiones que facilitan la programación y la detección de errores.</p>
+<p>Los equipos de desarrollo podrán utilizar Windows o Linux, ya que las herramientas seleccionadas son compatibles con ambos sistemas operativos.</p>
+<p>Para realizar las pruebas del servidor se podrá utilizar una máquina virtual con Debian, lo que permitirá disponer de un entorno de pruebas independiente sin necesidad de utilizar inicialmente un servidor físico.</p>
+<h2 id="35-herramientas-adicionales-necesarias">3.5. Herramientas adicionales necesarias</h2>
+<p>Además de las tecnologías necesarias para desarrollar y ejecutar la aplicación, se utilizarán diferentes herramientas para organizar el trabajo y facilitar la colaboración entre los integrantes del equipo.</p>
+<p><strong>Git y GitHub:</strong></p>
+<p>Se utilizarán para el control de versiones y el almacenamiento del código fuente del proyecto.</p>
+<p>Git permitirá registrar los cambios realizados por cada integrante del equipo, mientras que GitHub servirá como repositorio compartido para trabajar de forma colaborativa y mantener organizado el código.</p>
+<p><strong>Trello:</strong></p>
+<p>Se utilizará para organizar y repartir las tareas entre los tres integrantes del equipo. Mediante sus diferentes listas podremos conocer el estado de cada actividad, diferenciando las tareas pendientes, en proceso, en revisión y finalizadas.</p>
+<p><strong>MkDocs:</strong></p>
+<p>Se utilizará para elaborar la documentación técnica del proyecto, permitiendo organizar la información en diferentes apartados y generar una documentación estructurada.</p>
+<p><strong>GitHub Pages:</strong></p>
+<p>Se utilizará para publicar la documentación elaborada con MkDocs y permitir que pueda consultarse desde un navegador web.</p>
+<p><strong>phpMyAdmin:</strong></p>
+<p>Se utilizará como herramienta de administración de MariaDB, facilitando la gestión de las tablas, relaciones y consultas de la base de datos.</p>
+<p>Estas herramientas permitirán mantener organizado el desarrollo del proyecto, facilitar la comunicación entre los integrantes y disponer de un historial de los cambios realizados.</p>
+<h2 id="36-diseno-de-la-arquitectura">3.6. Diseño de la arquitectura</h2>
+<p>La aplicación se desarrollará siguiendo una arquitectura web de tres capas, separando la interfaz de usuario, la lógica de la aplicación y el almacenamiento de los datos.</p>
+<p>Esta distribución permite organizar mejor los diferentes componentes del sistema y facilita su mantenimiento.</p>
+<p>Las tres capas serán las siguientes:</p>
+<p><strong>1. Capa de presentación:</strong></p>
+<p>Es la parte con la que interactuarán los usuarios mediante un navegador web.</p>
+<p>Estará desarrollada utilizando HTML5, CSS3, JavaScript y Bootstrap. Desde esta capa se podrán realizar operaciones como consultar la disponibilidad de pistas, realizar reservas, inscribirse en actividades o consultar productos.</p>
+<p><strong>2. Capa de aplicación:</strong></p>
+<p>Estará desarrollada en PHP y se ejecutará en el servidor Apache.</p>
+<p>Se encargará de procesar las solicitudes recibidas, comprobar las credenciales y los permisos de los usuarios, aplicar las reglas del negocio y realizar las operaciones necesarias sobre la base de datos.</p>
+<p>También gestionará las diferentes funcionalidades del sistema, como las reservas, las clases, los torneos, los eventos y las ventas.</p>
+<p><strong>3. Capa de datos:</strong></p>
+<p>Estará gestionada mediante MariaDB.</p>
+<p>En ella se almacenará toda la información necesaria para el funcionamiento del club, incluyendo usuarios, roles, clientes, profesores, pistas, reservas, torneos, eventos, productos y ventas.</p>
+<h3 id="diagrama-de-arquitectura">Diagrama de arquitectura</h3>
+<p>La siguiente representación muestra los principales componentes de la solución y cómo se relacionan entre sí:</p>
+<pre class="highlight"><code class="language-text">                USUARIOS DEL SISTEMA
+                         |
+        +----------------+----------------+
+        |                |                |
+   ADMINISTRADOR      EMPLEADO        PROFESOR
+        |                |                |
+        +----------------+----------------+
+                         |
+                       CLIENTE
+                         |
+                         v
+                  NAVEGADOR WEB
+                         |
+                    HTTP / HTTPS
+                         |
+                         v
+              +----------------------+
+              |     SERVIDOR WEB     |
+              |        APACHE        |
+              +----------------------+
+                         |
+                         v
+              +----------------------+
+              |    APLICACIÓN WEB    |
+              |         PHP          |
+              +----------------------+
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+         GESTIÓN     GESTIÓN DE   GESTIÓN DE
+        DE USUARIOS  RESERVAS Y   VENTAS Y
+         Y ROLES     ACTIVIDADES  PRODUCTOS
+             |           |           |
+             +-----------+-----------+
+                         |
+                         v
+              +----------------------+
+              |       MARIADB        |
+              |    BASE DE DATOS     |
+              +----------------------+
+                         |
+                         v
+              +----------------------+
+              |     20 TABLAS        |
+              |   RELACIONADAS       |
+              +----------------------+</code></pre>
+<p>La arquitectura permitirá que los usuarios accedan a la aplicación desde los dispositivos compatibles mediante un navegador web.</p>
+<p>Cuando un usuario realice una operación, como iniciar sesión o reservar una pista, la petición llegará al servidor Apache, que ejecutará el código PHP correspondiente.</p>
+<p>En el caso del inicio de sesión, PHP comprobará las credenciales almacenadas en MariaDB e identificará el rol asociado al usuario. De esta forma, la aplicación podrá controlar qué funcionalidades tiene disponibles cada persona.</p>
+<p>Posteriormente, PHP realizará las consultas o modificaciones necesarias en MariaDB y devolverá el resultado al navegador.</p>
+<p>De esta forma, la información estará centralizada en el servidor y podrá ser consultada y modificada según los permisos de cada usuario.</p>
+<h2 id="37-justificacion-de-las-decisiones-tecnologicas-y-viabilidad">3.7. Justificación de las decisiones tecnológicas y viabilidad</h2>
+<p>Las tecnologías seleccionadas se han elegido teniendo en cuenta las características del proyecto, los conocimientos del equipo y los recursos disponibles.</p>
+<p>En primer lugar, se ha optado por PHP, HTML, CSS y JavaScript porque permiten desarrollar una aplicación web completa sin necesidad de utilizar herramientas demasiado complejas. Además, son tecnologías ampliamente utilizadas y cuentan con bastante documentación y recursos de aprendizaje.</p>
+<p>Para la base de datos se ha seleccionado MariaDB porque el proyecto necesita almacenar información relacionada entre sí. Su funcionamiento mediante tablas, claves primarias y claves foráneas permite organizar correctamente los datos de clientes, usuarios, reservas, pistas, torneos y ventas.</p>
+<p>La incorporación de las tablas ROL y USUARIO permite establecer un sistema de autenticación y control de permisos, diferenciando los accesos de administradores, empleados, profesores y clientes. Esto resulta necesario para que cada tipo de usuario pueda utilizar las funcionalidades que le correspondan.</p>
+<p>La elección de Apache y Debian permite disponer de un entorno de servidor estable, gratuito y adecuado para poner en práctica los conocimientos de administración de sistemas adquiridos durante el ciclo de ASIR.</p>
+<p>Por otra parte, herramientas como GitHub y Trello facilitarán el trabajo colaborativo entre los tres integrantes del equipo, permitiendo repartir las tareas, controlar los cambios y realizar un seguimiento del desarrollo.</p>
+<p>Respecto a la viabilidad, consideramos que la solución propuesta es adecuada porque no requiere licencias de pago ni equipos especialmente potentes. Además, las tecnologías seleccionadas cuentan con documentación y recursos suficientes para resolver los posibles problemas que puedan aparecer durante el desarrollo.</p>
+<p>Al tratarse de un equipo de tres personas, será importante repartir correctamente las tareas y establecer una planificación que permita desarrollar primero las funcionalidades principales y posteriormente realizar las pruebas y mejoras necesarias.</p>
+<p>En conclusión, consideramos que la arquitectura y las tecnologías seleccionadas permiten desarrollar una aplicación web funcional, segura y fácilmente ampliable, ajustándose a los conocimientos del equipo, los recursos disponibles y el tiempo establecido para la realización del proyecto.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

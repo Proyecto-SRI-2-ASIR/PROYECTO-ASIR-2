@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Diseño - Proyecto Intermodular ASIR</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Diseño</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_seleccion_tecnologias/" class="nav-link">Selección de tecnologías y arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_OrganizacionYDesarrollo/" class="nav-link">Organización y desarrollo</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../01_introduccion/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../03_seleccion_tecnologias/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#2-diseno-funcional-y-modelo-de-datos" class="nav-link">2. Diseño funcional y modelo de datos</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#21-usuarios-del-sistema" class="nav-link">2.1. Usuarios del sistema</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#22-modulos-y-componentes-principales" class="nav-link">2.2. Módulos y componentes principales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#23-casos-de-uso" class="nav-link">2.3. Casos de uso</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#24-modelo-entidad-relacion" class="nav-link">2.4. Modelo entidad-relación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#25-modelo-relacional" class="nav-link">2.5. Modelo relacional</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#26-decisiones-de-diseno" class="nav-link">2.6. Decisiones de diseño</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="2-diseno-funcional-y-modelo-de-datos">2. Diseño funcional y modelo de datos</h1>
+<p>Diseño inicial que permite comprender el funcionamiento de la solución para el Club de Pádel con cafetería: roles de usuario, módulos principales, casos de uso, modelo entidad-relación y modelo relacional.</p>
+<h2 id="21-usuarios-del-sistema">2.1. Usuarios del sistema</h2>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Administrador</strong></td>
+<td>Gestiona usuarios, roles, pistas, torneos, eventos y mantenimiento.</td>
+</tr>
+<tr>
+<td><strong>Empleado</strong></td>
+<td>Atiende reservas, gestiona la lista de espera y registra las ventas de la cafetería.</td>
+</tr>
+<tr>
+<td><strong>Profesor</strong></td>
+<td>Gestiona sus clases y consulta los alumnos inscritos.</td>
+</tr>
+<tr>
+<td><strong>Cliente</strong></td>
+<td>Reserva pistas, se inscribe a clases, torneos y eventos, y consulta su carnet.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="22-modulos-y-componentes-principales">2.2. Módulos y componentes principales</h2>
+<h3 id="221-modulos-funcionales">2.2.1. Módulos funcionales</h3>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Descripción</th>
+<th>Roles que lo usan</th>
+<th>Tablas principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Usuarios y acceso</strong></td>
+<td>Registro, inicio de sesión y gestión de roles.</td>
+<td>Todos</td>
+<td><code>ROL</code>, <code>USUARIO</code>, <code>ADMINISTRADOR</code>, <code>EMPLEADO</code>, <code>PROFESOR</code>, <code>CLIENTE</code></td>
+</tr>
+<tr>
+<td><strong>Pistas y reservas</strong></td>
+<td>Consulta de disponibilidad, reserva y cancelación de pistas.</td>
+<td>Cliente, Empleado, Administrador</td>
+<td><code>PISTA</code>, <code>RESERVA</code></td>
+</tr>
+<tr>
+<td><strong>Lista de espera</strong></td>
+<td>Registro de clientes interesados en franjas ocupadas y aviso si se libera una pista.</td>
+<td>Cliente, Empleado</td>
+<td><code>LISTA_ESPERA</code></td>
+</tr>
+<tr>
+<td><strong>Clases</strong></td>
+<td>Planificación de clases por profesor e inscripción de clientes.</td>
+<td>Profesor, Cliente, Administrador</td>
+<td><code>CLASE</code>, <code>INSCRIPCION_CLASE</code></td>
+</tr>
+<tr>
+<td><strong>Torneos</strong></td>
+<td>Creación de torneos e inscripción de clientes.</td>
+<td>Administrador, Cliente</td>
+<td><code>TORNEO</code>, <code>INSCRIPCION_TORNEO</code></td>
+</tr>
+<tr>
+<td><strong>Eventos</strong></td>
+<td>Charlas, demostraciones y exhibiciones, con registro de asistentes.</td>
+<td>Administrador, Cliente</td>
+<td><code>EVENTO</code>, <code>ASISTENCIA_EVENTO</code></td>
+</tr>
+<tr>
+<td><strong>Fidelización</strong></td>
+<td>Carnet de socio con puntos y nivel.</td>
+<td>Cliente, Empleado</td>
+<td><code>CARNET</code></td>
+</tr>
+<tr>
+<td><strong>Cafetería y ventas</strong></td>
+<td>Catálogo de productos, stock y registro de ventas.</td>
+<td>Empleado, Administrador</td>
+<td><code>PRODUCTO</code>, <code>VENTA</code>, <code>LINEA_VENTA</code></td>
+</tr>
+<tr>
+<td><strong>Mantenimiento</strong></td>
+<td>Registro de tareas de mantenimiento de las pistas.</td>
+<td>Administrador</td>
+<td><code>MANTENIMIENTO</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="222-arquitectura-general">2.2.2. Arquitectura general</h3>
+<!-- MODIFICAR: cambia las tecnologías por las que uséis realmente -->
+
+<div class="mermaid">flowchart LR
+    U[Usuarios&lt;br/&gt;Cliente, Profesor,&lt;br/&gt;Empleado, Administrador]
+    W[Página web&lt;br/&gt;Interfaz de usuario]
+    A[Lógica de negocio&lt;br/&gt;Autenticación y roles]
+    D[(Base de datos&lt;br/&gt;relacional)]
+
+    U --&gt; W --&gt; A --&gt; D</div>
+<h2 id="23-casos-de-uso">2.3. Casos de uso</h2>
+<h3 id="231-diagrama-de-casos-de-uso">2.3.1. Diagrama de casos de uso</h3>
+<div class="mermaid">flowchart LR
+    CL([👤 Cliente])
+    PR([👤 Profesor])
+    EM([👤 Empleado])
+    AD([👤 Administrador])
+
+    subgraph SISTEMA["Sistema de gestión del Club de Pádel"]
+        direction TB
+        LOGIN(["Iniciar sesión"])
+        REG(["Registrarse"])
+        DISP(["Consultar disponibilidad de pistas"])
+        RES(["Reservar pista"])
+        CAN(["Cancelar reserva"])
+        ESP(["Apuntarse a lista de espera"])
+        AVI(["Avisar a lista de espera"])
+        ICL(["Inscribirse a clase"])
+        ITO(["Inscribirse a torneo"])
+        REV(["Registrarse en evento"])
+        CAR(["Consultar carnet y puntos"])
+
+        GCL(["Gestionar clases"])
+        ALU(["Consultar alumnos inscritos"])
+
+        GRE(["Gestionar reservas"])
+        VEN(["Registrar venta de cafetería"])
+        STO(["Gestionar productos y stock"])
+        GCA(["Gestionar carnets de socios"])
+
+        GUS(["Gestionar usuarios y roles"])
+        GPI(["Gestionar pistas"])
+        GTO(["Gestionar torneos"])
+        GEV(["Gestionar eventos"])
+        GMA(["Gestionar mantenimiento"])
+    end
+
+    CL --- REG
+    CL --- DISP
+    CL --- RES
+    CL --- CAN
+    CL --- ESP
+    CL --- ICL
+    CL --- ITO
+    CL --- REV
+    CL --- CAR
+
+    PR --- GCL
+    PR --- ALU
+
+    EM --- GRE
+    EM --- AVI
+    EM --- VEN
+    EM --- STO
+    EM --- GCA
+
+    AD --- GUS
+    AD --- GPI
+    AD --- GTO
+    AD --- GEV
+    AD --- GMA
+
+    RES -. "«include»" .-&gt; LOGIN
+    CAN -. "«include»" .-&gt; LOGIN
+    ICL -. "«include»" .-&gt; LOGIN
+    ITO -. "«include»" .-&gt; LOGIN
+    GCL -. "«include»" .-&gt; LOGIN
+    VEN -. "«include»" .-&gt; LOGIN
+    GUS -. "«include»" .-&gt; LOGIN
+    RES -. "«include»" .-&gt; DISP
+    AVI -. "«extend»" .-&gt; CAN
+    ESP -. "«extend»" .-&gt; DISP</div>
+<h3 id="232-descripcion-de-los-casos-de-uso">2.3.2. Descripción de los casos de uso</h3>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Caso de uso</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td>Registrarse</td>
+<td>Crea una cuenta de usuario con sus datos personales.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Consultar disponibilidad</td>
+<td>Ve las pistas y franjas libres.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Reservar pista</td>
+<td>Reserva una pista libre en una fecha y franja.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Cancelar reserva</td>
+<td>Cancela una reserva propia; la franja queda libre.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Apuntarse a lista de espera</td>
+<td>Pide aviso si se libera una franja ocupada.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Inscribirse a clase</td>
+<td>Se apunta a una clase con plazas disponibles.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Inscribirse a torneo</td>
+<td>Se apunta a un torneo abierto.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Registrarse en evento</td>
+<td>Reserva su asistencia a una charla, demostración o exhibición.</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Consultar carnet y puntos</td>
+<td>Ve su nivel de fidelización y sus puntos.</td>
+</tr>
+<tr>
+<td>Profesor</td>
+<td>Gestionar clases</td>
+<td>Crea y modifica sus clases (fecha, pista, plazas, precio).</td>
+</tr>
+<tr>
+<td>Profesor</td>
+<td>Consultar alumnos inscritos</td>
+<td>Ve los clientes apuntados a cada clase.</td>
+</tr>
+<tr>
+<td>Empleado</td>
+<td>Gestionar reservas</td>
+<td>Crea, modifica o cancela reservas de clientes.</td>
+</tr>
+<tr>
+<td>Empleado</td>
+<td>Avisar a lista de espera</td>
+<td>Avisa a los clientes en espera cuando se libera una pista.</td>
+</tr>
+<tr>
+<td>Empleado</td>
+<td>Registrar venta de cafetería</td>
+<td>Registra una venta con sus productos; el cliente es opcional.</td>
+</tr>
+<tr>
+<td>Empleado</td>
+<td>Gestionar productos y stock</td>
+<td>Da de alta productos y actualiza su stock.</td>
+</tr>
+<tr>
+<td>Empleado</td>
+<td>Gestionar carnets de socios</td>
+<td>Da de alta carnets y actualiza puntos y nivel.</td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>Gestionar usuarios y roles</td>
+<td>Crea, desactiva y asigna roles a los usuarios.</td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>Gestionar pistas</td>
+<td>Da de alta pistas y define su tipo y precio por hora.</td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>Gestionar torneos</td>
+<td>Crea torneos oficiales y gestiona inscripciones.</td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>Gestionar eventos</td>
+<td>Organiza eventos y controla el aforo.</td>
+</tr>
+<tr>
+<td>Administrador</td>
+<td>Gestionar mantenimiento</td>
+<td>Registra y planifica tareas de mantenimiento de pistas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="24-modelo-entidad-relacion">2.4. Modelo entidad-relación</h2>
+<div class="mermaid">erDiagram
+    ROL ||--o{ USUARIO : "asigna"
+    USUARIO ||--o| ADMINISTRADOR : "es"
+    USUARIO ||--o| EMPLEADO : "es"
+    USUARIO ||--o| PROFESOR : "es"
+    USUARIO ||--o| CLIENTE : "es"
+
+    CLIENTE ||--o| CARNET : "tiene"
+    CLIENTE ||--o{ RESERVA : "realiza"
+    PISTA ||--o{ RESERVA : "se reserva"
+    CLIENTE ||--o{ LISTA_ESPERA : "se apunta"
+    PISTA ||--o{ MANTENIMIENTO : "recibe"
+
+    PROFESOR ||--o{ CLASE : "imparte"
+    PISTA ||--o{ CLASE : "se usa en"
+    CLIENTE ||--o{ INSCRIPCION_CLASE : "se inscribe"
+    CLASE ||--o{ INSCRIPCION_CLASE : "recibe"
+
+    TORNEO ||--o{ INSCRIPCION_TORNEO : "recibe"
+    CLIENTE ||--o{ INSCRIPCION_TORNEO : "participa"
+    EVENTO ||--o{ ASISTENCIA_EVENTO : "registra"
+    CLIENTE ||--o{ ASISTENCIA_EVENTO : "asiste"
+
+    CLIENTE |o--o{ VENTA : "compra"
+    EMPLEADO ||--o{ VENTA : "registra"
+    VENTA ||--|{ LINEA_VENTA : "contiene"
+    PRODUCTO ||--o{ LINEA_VENTA : "se vende en"
+
+    ROL {
+        int id_rol PK
+        string nombre "administrador/empleado/profesor/cliente"
+        string descripcion
+    }
+    USUARIO {
+        int id_usuario PK
+        int id_rol FK
+        string nombre_usuario
+        string email
+        string password
+        boolean activo
+        datetime fecha_creacion
+        datetime ultimo_acceso
+    }
+    ADMINISTRADOR {
+        int id_administrador PK
+        int id_usuario FK
+        string dni
+        string nombre
+        string apellidos
+        string telefono
+    }
+    EMPLEADO {
+        int id_empleado PK
+        int id_usuario FK
+        string dni
+        string nombre
+        string apellidos
+        string telefono
+        string puesto
+        string turno
+        date fecha_alta
+    }
+    PROFESOR {
+        int id_profesor PK
+        int id_usuario FK
+        string dni
+        string nombre
+        string apellidos
+        string telefono
+        string turno
+        string especialidad
+    }
+    CLIENTE {
+        int id_cliente PK
+        int id_usuario FK
+        string dni
+        string nombre
+        string apellidos
+        string telefono
+        string nivel_juego
+        date fecha_alta
+    }
+    CARNET {
+        int id_carnet PK
+        int id_cliente FK
+        date fecha_alta
+        int puntos
+        string nivel
+    }
+    PISTA {
+        int id_pista PK
+        string nombre
+        string tipo
+        decimal precio_hora
+    }
+    RESERVA {
+        int id_reserva PK
+        int id_cliente FK
+        int id_pista FK
+        date fecha
+        time hora_inicio
+        time hora_fin
+        string estado
+    }
+    LISTA_ESPERA {
+        int id_espera PK
+        int id_cliente FK
+        date fecha
+        time franja_inicio
+        time franja_fin
+        string estado
+    }
+    MANTENIMIENTO {
+        int id_mantenimiento PK
+        int id_pista FK
+        string descripcion
+        date fecha
+        decimal coste
+    }
+    CLASE {
+        int id_clase PK
+        int id_profesor FK
+        int id_pista FK
+        date fecha
+        time hora_inicio
+        int plazas_max
+        decimal precio
+    }
+    INSCRIPCION_CLASE {
+        int id_cliente FK
+        int id_clase FK
+        date fecha_inscripcion
+    }
+    TORNEO {
+        int id_torneo PK
+        string nombre
+        string tipo
+        date fecha_inicio
+        decimal precio_inscripcion
+    }
+    INSCRIPCION_TORNEO {
+        int id_cliente FK
+        int id_torneo FK
+        date fecha_inscripcion
+    }
+    EVENTO {
+        int id_evento PK
+        string nombre
+        string tipo
+        date fecha
+        int aforo
+    }
+    ASISTENCIA_EVENTO {
+        int id_cliente FK
+        int id_evento FK
+    }
+    PRODUCTO {
+        int id_producto PK
+        string nombre
+        decimal precio
+        int stock
+    }
+    VENTA {
+        int id_venta PK
+        int id_cliente FK
+        int id_empleado FK
+        datetime fecha
+        decimal total
+    }
+    LINEA_VENTA {
+        int id_venta FK
+        int id_producto FK
+        int cantidad
+    }</div>
+<h3 id="241-cardinalidades">2.4.1. Cardinalidades</h3>
+<p>Se leen en ambos sentidos. Por ejemplo, <code>1 : 0..N</code> significa que un cliente tiene de 0 a N reservas y que cada reserva pertenece a exactamente 1 cliente.</p>
+<table>
+<thead>
+<tr>
+<th>Entidad A</th>
+<th>Relación</th>
+<th>Entidad B</th>
+<th>Cardinalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROL</td>
+<td>asigna</td>
+<td>USUARIO</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>USUARIO</td>
+<td>es</td>
+<td>ADMINISTRADOR</td>
+<td>1 : 0..1</td>
+</tr>
+<tr>
+<td>USUARIO</td>
+<td>es</td>
+<td>EMPLEADO</td>
+<td>1 : 0..1</td>
+</tr>
+<tr>
+<td>USUARIO</td>
+<td>es</td>
+<td>PROFESOR</td>
+<td>1 : 0..1</td>
+</tr>
+<tr>
+<td>USUARIO</td>
+<td>es</td>
+<td>CLIENTE</td>
+<td>1 : 0..1</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>tiene</td>
+<td>CARNET</td>
+<td>1 : 0..1</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>realiza</td>
+<td>RESERVA</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>PISTA</td>
+<td>se reserva</td>
+<td>RESERVA</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>se apunta</td>
+<td>LISTA_ESPERA</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>PISTA</td>
+<td>recibe</td>
+<td>MANTENIMIENTO</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>PROFESOR</td>
+<td>imparte</td>
+<td>CLASE</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>PISTA</td>
+<td>se usa en</td>
+<td>CLASE</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>se inscribe</td>
+<td>INSCRIPCION_CLASE</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>CLASE</td>
+<td>recibe</td>
+<td>INSCRIPCION_CLASE</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>TORNEO</td>
+<td>recibe</td>
+<td>INSCRIPCION_TORNEO</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>participa</td>
+<td>INSCRIPCION_TORNEO</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>EVENTO</td>
+<td>registra</td>
+<td>ASISTENCIA_EVENTO</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>asiste</td>
+<td>ASISTENCIA_EVENTO</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>compra</td>
+<td>VENTA</td>
+<td>0..1 : 0..N</td>
+</tr>
+<tr>
+<td>EMPLEADO</td>
+<td>registra</td>
+<td>VENTA</td>
+<td>1 : 0..N</td>
+</tr>
+<tr>
+<td>VENTA</td>
+<td>contiene</td>
+<td>LINEA_VENTA</td>
+<td>1 : 1..N</td>
+</tr>
+<tr>
+<td>PRODUCTO</td>
+<td>se vende en</td>
+<td>LINEA_VENTA</td>
+<td>1 : 0..N</td>
+</tr>
+</tbody>
+</table>
+<h3 id="242-relaciones-nm">2.4.2. Relaciones N:M</h3>
+<p>Se resuelven con tablas intermedias, que convierten cada relación N:M en dos relaciones 1:N:</p>
+<table>
+<thead>
+<tr>
+<th>Relación N:M</th>
+<th>Tabla intermedia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLIENTE ↔ CLASE</td>
+<td><code>INSCRIPCION_CLASE</code></td>
+</tr>
+<tr>
+<td>CLIENTE ↔ TORNEO</td>
+<td><code>INSCRIPCION_TORNEO</code></td>
+</tr>
+<tr>
+<td>CLIENTE ↔ EVENTO</td>
+<td><code>ASISTENCIA_EVENTO</code></td>
+</tr>
+<tr>
+<td>VENTA ↔ PRODUCTO</td>
+<td><code>LINEA_VENTA</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="25-modelo-relacional">2.5. Modelo relacional</h2>
+<p><strong>Leyenda:</strong> las claves primarias (PK) van en <strong>negrita</strong> y las claves foráneas (FK) en <em>cursiva</em>. En las claves compuestas, todos los campos que forman la PK van en negrita.</p>
+<h3 id="251-tablas">2.5.1. Tablas</h3>
+<p><strong>ROL</strong>(<strong>id_rol</strong>, nombre, descripcion)</p>
+<p><strong>USUARIO</strong>(<strong>id_usuario</strong>, <em>id_rol</em>, nombre_usuario, email, password, activo, fecha_creacion, ultimo_acceso)</p>
+<p><strong>ADMINISTRADOR</strong>(<strong>id_administrador</strong>, <em>id_usuario</em>, dni, nombre, apellidos, telefono)</p>
+<p><strong>EMPLEADO</strong>(<strong>id_empleado</strong>, <em>id_usuario</em>, dni, nombre, apellidos, telefono, puesto, turno, fecha_alta)</p>
+<p><strong>PROFESOR</strong>(<strong>id_profesor</strong>, <em>id_usuario</em>, dni, nombre, apellidos, telefono, turno, especialidad)</p>
+<p><strong>CLIENTE</strong>(<strong>id_cliente</strong>, <em>id_usuario</em>, dni, nombre, apellidos, telefono, nivel_juego, fecha_alta)</p>
+<p><strong>CARNET</strong>(<strong>id_carnet</strong>, <em>id_cliente</em>, fecha_alta, puntos, nivel)</p>
+<p><strong>PISTA</strong>(<strong>id_pista</strong>, nombre, tipo, precio_hora)</p>
+<p><strong>RESERVA</strong>(<strong>id_reserva</strong>, <em>id_cliente</em>, <em>id_pista</em>, fecha, hora_inicio, hora_fin, estado)</p>
+<p><strong>LISTA_ESPERA</strong>(<strong>id_espera</strong>, <em>id_cliente</em>, fecha, franja_inicio, franja_fin, estado)</p>
+<p><strong>MANTENIMIENTO</strong>(<strong>id_mantenimiento</strong>, <em>id_pista</em>, descripcion, fecha, coste)</p>
+<p><strong>CLASE</strong>(<strong>id_clase</strong>, <em>id_profesor</em>, <em>id_pista</em>, fecha, hora_inicio, plazas_max, precio)</p>
+<p><strong>INSCRIPCION_CLASE</strong>(<strong><em>id_cliente</em></strong>, <strong><em>id_clase</em></strong>, fecha_inscripcion)</p>
+<p><strong>TORNEO</strong>(<strong>id_torneo</strong>, nombre, tipo, fecha_inicio, precio_inscripcion)</p>
+<p><strong>INSCRIPCION_TORNEO</strong>(<strong><em>id_cliente</em></strong>, <strong><em>id_torneo</em></strong>, fecha_inscripcion)</p>
+<p><strong>EVENTO</strong>(<strong>id_evento</strong>, nombre, tipo, fecha, aforo)</p>
+<p><strong>ASISTENCIA_EVENTO</strong>(<strong><em>id_cliente</em></strong>, <strong><em>id_evento</em></strong>)</p>
+<p><strong>PRODUCTO</strong>(<strong>id_producto</strong>, nombre, precio, stock)</p>
+<p><strong>VENTA</strong>(<strong>id_venta</strong>, <em>id_cliente</em>, <em>id_empleado</em>, fecha, total)</p>
+<p><strong>LINEA_VENTA</strong>(<strong><em>id_venta</em></strong>, <strong><em>id_producto</em></strong>, cantidad)</p>
+<h3 id="252-claves-foraneas">2.5.2. Claves foráneas</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Campo FK</th>
+<th>Referencia</th>
+<th>Obligatoria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USUARIO</td>
+<td>id_rol</td>
+<td>ROL(id_rol)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>ADMINISTRADOR</td>
+<td>id_usuario</td>
+<td>USUARIO(id_usuario)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>EMPLEADO</td>
+<td>id_usuario</td>
+<td>USUARIO(id_usuario)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>PROFESOR</td>
+<td>id_usuario</td>
+<td>USUARIO(id_usuario)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>CLIENTE</td>
+<td>id_usuario</td>
+<td>USUARIO(id_usuario)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>CARNET</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>RESERVA</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>RESERVA</td>
+<td>id_pista</td>
+<td>PISTA(id_pista)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>LISTA_ESPERA</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>MANTENIMIENTO</td>
+<td>id_pista</td>
+<td>PISTA(id_pista)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>CLASE</td>
+<td>id_profesor</td>
+<td>PROFESOR(id_profesor)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>CLASE</td>
+<td>id_pista</td>
+<td>PISTA(id_pista)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>INSCRIPCION_CLASE</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>INSCRIPCION_CLASE</td>
+<td>id_clase</td>
+<td>CLASE(id_clase)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>INSCRIPCION_TORNEO</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>INSCRIPCION_TORNEO</td>
+<td>id_torneo</td>
+<td>TORNEO(id_torneo)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>ASISTENCIA_EVENTO</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>ASISTENCIA_EVENTO</td>
+<td>id_evento</td>
+<td>EVENTO(id_evento)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>VENTA</td>
+<td>id_cliente</td>
+<td>CLIENTE(id_cliente)</td>
+<td><strong>No</strong> (NULL = venta anónima)</td>
+</tr>
+<tr>
+<td>VENTA</td>
+<td>id_empleado</td>
+<td>EMPLEADO(id_empleado)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>LINEA_VENTA</td>
+<td>id_venta</td>
+<td>VENTA(id_venta)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+<tr>
+<td>LINEA_VENTA</td>
+<td>id_producto</td>
+<td>PRODUCTO(id_producto)</td>
+<td>Sí (parte de la PK)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="253-restricciones-adicionales">2.5.3. Restricciones adicionales</h3>
+<ul>
+<li><strong>UNIQUE</strong> en <code>USUARIO.nombre_usuario</code>, <code>USUARIO.email</code> y <code>ROL.nombre</code>.</li>
+<li><strong>UNIQUE</strong> en <code>id_usuario</code> de ADMINISTRADOR, EMPLEADO, PROFESOR y CLIENTE, para que cada usuario tenga como máximo un perfil (relación 1:0..1).</li>
+<li><strong>UNIQUE</strong> en <code>dni</code> de ADMINISTRADOR, EMPLEADO, PROFESOR y CLIENTE.</li>
+<li><strong>UNIQUE</strong> en <code>CARNET.id_cliente</code>, para que cada cliente tenga como máximo un carnet.</li>
+<li><strong>UNIQUE (id_pista, fecha, hora_inicio)</strong> en RESERVA, para evitar dobles reservas exactas de una misma pista.</li>
+<li><strong>CHECK</strong> <code>hora_fin &gt; hora_inicio</code> en RESERVA.</li>
+<li><strong>CHECK</strong> <code>plazas_max &gt; 0</code> en CLASE, <code>stock &gt;= 0</code> en PRODUCTO y <code>cantidad &gt; 0</code> en LINEA_VENTA.</li>
+<li><strong>NOT NULL</strong> en todas las claves foráneas marcadas como obligatorias.</li>
+</ul>
+<h2 id="26-decisiones-de-diseno">2.6. Decisiones de diseño</h2>
+<ul>
+<li><strong>Socio = cliente con carnet.</strong> En vez de crear una entidad SOCIO aparte, el carnet es una entidad 1:0..1 con CLIENTE. Un cliente sin carnet es un cliente ocasional.</li>
+<li><strong>Cancelaciones de última hora.</strong> Cuando una reserva pasa a estado "cancelada", se consulta <code>LISTA_ESPERA</code> para avisar a los clientes cuya franja coincida.</li>
+<li><strong>Usuarios y roles.</strong> <code>USUARIO</code> guarda las credenciales y el rol. Cada tipo de persona (administrador, empleado, profesor y cliente) tiene su tabla con sus datos personales, enlazada con <code>USUARIO</code> mediante <code>id_usuario</code>.</li>
+<li><strong>Contraseñas.</strong> El campo <code>password</code> debe guardar la contraseña cifrada (hash con bcrypt o Argon2), nunca en texto plano. Conviene definirlo como <code>VARCHAR(255)</code>.</li>
+<li><strong>Ventas.</strong> Una venta la registra siempre un empleado. El cliente es opcional para permitir ventas anónimas en la cafetería.</li>
+<li><strong>Solapes de pista.</strong> Una pista puede usarse en reservas y en clases. Para evitar solapes entre ambas, la aplicación debe comprobar la disponibilidad antes de crear una clase.</li>
+<li><strong>Fuera del alcance.</strong> El modelo no incluye proveedores, pedidos, inversores, parejas de torneo ni partidos. Si se necesitan, pueden añadirse como ampliación.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

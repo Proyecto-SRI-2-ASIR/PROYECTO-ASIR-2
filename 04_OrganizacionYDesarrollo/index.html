@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Organización y desarrollo - Proyecto Intermodular ASIR</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_Dise%C3%B1o/" class="nav-link">Diseño</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_seleccion_tecnologias/" class="nav-link">Selección de tecnologías y arquitectura</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Organización y desarrollo</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../03_seleccion_tecnologias/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" class="nav-link disabled">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#4-organizacion-del-desarrollo-colaborativo" class="nav-link">4. Organización del desarrollo colaborativo</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#41-organizacion-del-codigo-en-github" class="nav-link">4.1. Organización del código en GitHub</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#42-reparto-de-funcionalidades" class="nav-link">4.2. Reparto de funcionalidades</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#43-gestion-de-cambios-en-la-base-de-datos" class="nav-link">4.3. Gestión de cambios en la base de datos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#44-entornos-de-desarrollo-individuales" class="nav-link">4.4. Entornos de desarrollo individuales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#45-integracion-y-comprobacion" class="nav-link">4.5. Integración y comprobación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="4-organizacion-del-desarrollo-colaborativo">4. Organización del desarrollo colaborativo</h1>
+<p>En este apartado se explica cómo trabajará el equipo, formado por Alejandro, Cristóbal y Miguel, durante el desarrollo del proyecto. El procedimiento se adapta a las tecnologías elegidas en el punto 3 (PHP, Apache, MariaDB y Debian) y a la base de datos de 20 tablas.</p>
+<h2 id="41-organizacion-del-codigo-en-github">4.1. Organización del código en GitHub</h2>
+<p>El repositorio se organizará en las siguientes carpetas:</p>
+<ul>
+<li><code>public</code>: páginas y archivos accesibles desde el navegador, incluidos los estilos, scripts e imágenes.</li>
+<li><code>src</code>: código PHP de la aplicación, con la configuración, los archivos comunes (cabecera, menú, sesión y roles) y una carpeta por cada módulo.</li>
+<li><code>database</code>: el esquema completo (<code>schema.sql</code>), las migraciones y los datos de prueba.</li>
+<li><code>docs</code>: la documentación técnica con MkDocs.</li>
+</ul>
+<p>En la raíz del proyecto estarán también el <code>README.md</code> con la guía de instalación, el archivo <code>mkdocs.yml</code>, el <code>.gitignore</code> y el archivo <code>config.example.php</code>, que sirve de plantilla de configuración sin contraseñas.</p>
+<p>Para organizar el trabajo se usarán estas ramas:</p>
+<ul>
+<li><code>main</code>: versión estable. Solo recibe cambios desde <code>develop</code> al cerrar un hito.</li>
+<li><code>develop</code>: rama donde se junta el trabajo de los tres.</li>
+<li><code>feature/nombre</code>: una rama por cada funcionalidad, por ejemplo <code>feature/reservas-cancelacion</code>.</li>
+<li><code>fix/nombre</code> y <code>docs/nombre</code>: para corregir errores y para cambios de documentación.</li>
+</ul>
+<p>Las reglas son sencillas. Nadie sube cambios directamente a <code>main</code> ni a <code>develop</code>, ambas están protegidas y solo se modifican mediante Pull Request con la aprobación de un compañero. Cada rama sale de <code>develop</code>, dura pocos días y se borra al terminar. Cada rama corresponde a una tarjeta de Trello. El archivo <code>config.php</code> real, con las credenciales de la base de datos, nunca se sube a GitHub.</p>
+<p>Los commits seguirán el formato <code>tipo(modulo): descripción</code>, por ejemplo <code>feat(reservas): añadir cancelación de reservas</code> o <code>fix(login): corregir comprobación del rol</code>. Los tipos habituales son <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>refactor</code>, <code>test</code> y <code>chore</code>.</p>
+<h2 id="42-reparto-de-funcionalidades">4.2. Reparto de funcionalidades</h2>
+<p>El trabajo se divide en tres módulos, uno por integrante, para que cada persona trabaje sobre sus propias tablas y haya menos conflictos.</p>
+<ul>
+<li><strong>Alejandro, usuarios y acceso:</strong> registro e inicio de sesión, roles y permisos, gestión de clientes, empleados y administradores y carnés. Tablas: ROL, USUARIO, ADMINISTRADOR, EMPLEADO, CLIENTE y CARNET.</li>
+<li><strong>Cristóbal, pistas, reservas y clases:</strong> disponibilidad, reservas, cancelaciones, lista de espera, mantenimiento, profesores y clases con sus inscripciones. Tablas: PISTA, RESERVA, LISTA_ESPERA, MANTENIMIENTO, PROFESOR, CLASE e INSCRIPCION_CLASE.</li>
+<li><strong>Miguel, torneos, eventos, ventas e infraestructura:</strong> torneos y eventos con sus inscripciones y asistencia, productos y ventas, además del servidor Debian, MkDocs y GitHub Pages. Tablas: TORNEO, INSCRIPCION_TORNEO, EVENTO, ASISTENCIA_EVENTO, PRODUCTO, VENTA y LINEA_VENTA.</li>
+</ul>
+<p>Lo primero que se desarrollará es la parte común: la conexión a la base de datos, el inicio de sesión con roles y la cabecera y el menú. Se integrará en <code>develop</code> y después cada uno trabajará sobre ello. Mientras tanto, los demás módulos pueden usar usuarios de prueba cargados desde los datos de ejemplo.</p>
+<p>Cada tarjeta de Trello tiene un responsable. Si una tarea afecta a dos módulos, se divide en dos tarjetas. Cada integrante documenta su módulo en MkDocs y revisa el código de los demás. El reparto se revisa al empezar cada hito.</p>
+<h2 id="43-gestion-de-cambios-en-la-base-de-datos">4.3. Gestión de cambios en la base de datos</h2>
+<p>La base de datos se trata como código: todo cambio debe quedar guardado en el repositorio. Aunque phpMyAdmin permite modificar tablas, un cambio no se da por válido hasta que está en un script.</p>
+<p>El archivo <code>schema.sql</code> contiene el esquema completo y actualizado para crear la base desde cero. Los cambios posteriores se guardan como scripts numerados en la carpeta <code>migrations</code>, por ejemplo <code>001_crear_tablas_base.sql</code> o <code>002_anadir_campo_nivel_cliente.sql</code>. Una migración que ya está en <code>develop</code> no se edita; si tiene un error, se crea otra que lo corrija. Si dos personas usan el mismo número, quien llegó después renumera la suya.</p>
+<p>Cada cambio se sube en un Pull Request que incluye la migración y el <code>schema.sql</code> actualizado. Cada módulo es responsable de sus tablas, y si alguien necesita cambiar una tabla de otro módulo, lo habla antes con su responsable.</p>
+<p>La carpeta <code>seeds</code> contiene datos de prueba (roles, usuarios, pistas, clientes, productos) para que los tres trabajen con los mismos datos. Las contraseñas de prueba se guardan cifradas. No se suben nunca volcados con datos reales.</p>
+<h2 id="44-entornos-de-desarrollo-individuales">4.4. Entornos de desarrollo individuales</h2>
+<p>Cada integrante puede trabajar en Windows o Linux, pero con la misma pila: Apache, PHP y MariaDB, y las mismas versiones, que se anotarán en el <code>README.md</code>. Se usará Visual Studio Code con la extensión de PHP, Git, phpMyAdmin y Python con MkDocs para la documentación. En Linux se instalará todo con <code>apt</code> y en Windows se usará XAMPP.</p>
+<p>Para poner el proyecto en marcha cada persona seguirá estos pasos:</p>
+<ol>
+<li>Clonar el repositorio.</li>
+<li>Colocarlo en la carpeta web (<code>/var/www/html</code> en Debian o <code>htdocs</code> en XAMPP).</li>
+<li>Copiar <code>config.example.php</code> como <code>config.php</code> y poner sus datos locales de la base de datos.</li>
+<li>Crear la base de datos e importar <code>schema.sql</code>, las migraciones y los datos de prueba.</li>
+<li>Abrir la aplicación en el navegador y comprobar que carga.</li>
+</ol>
+<p>Además de los entornos locales, habrá una máquina virtual Debian con Apache, PHP, MariaDB y HTTPS, donde se desplegará <code>develop</code> para probar el conjunto antes de cerrar cada hito.</p>
+<h2 id="45-integracion-y-comprobacion">4.5. Integración y comprobación</h2>
+<p>Cada funcionalidad sigue este recorrido:</p>
+<ol>
+<li>Se mueve la tarjeta de Trello a <em>En proceso</em>.</li>
+<li>Se crea la rama desde <code>develop</code> actualizada.</li>
+<li>Se desarrolla con commits pequeños y frecuentes.</li>
+<li>Se actualiza la rama con <code>develop</code> y se prueba en local.</li>
+<li>Se abre un Pull Request hacia <code>develop</code> y la tarjeta pasa a <em>En revisión</em>.</li>
+<li>Otro integrante revisa y aprueba el código.</li>
+<li>Se integra con <em>Squash and merge</em> y la tarjeta pasa a <em>Finalizada</em> si cumple sus criterios.</li>
+</ol>
+<p>Antes de aprobar un cambio se comprueba lo siguiente:</p>
+<ul>
+<li>Pruebas manuales siguiendo los pasos del Pull Request, incluyendo casos límite como reservar una pista ya ocupada, cancelar a última hora o vender un producto sin stock.</li>
+<li>Pruebas con un usuario de cada rol (administrador, empleado, profesor y cliente) para comprobar que solo accede a lo que le corresponde.</li>
+<li>Revisión de sintaxis PHP con <code>php -l</code>.</li>
+<li>Seguridad básica: consultas preparadas, contraseñas con <code>password_hash</code> y validación de formularios.</li>
+<li>Si hay cambios en la base de datos, comprobar que los scripts se ejecutan sin errores sobre una base vacía.</li>
+</ul>
+<p>Una tarea se considera terminada cuando cumple los criterios de su tarjeta, funciona sobre <code>develop</code> sin romper nada, ha sido aprobada por un compañero e incluye los cambios de base de datos y documentación necesarios.</p>
+<p>Al final de cada hito se prueba <code>develop</code> completa en la máquina virtual Debian. Si es estable, se fusiona en <code>main</code> y se crea una versión (<code>v0.1</code>, <code>v0.2</code>...).</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
